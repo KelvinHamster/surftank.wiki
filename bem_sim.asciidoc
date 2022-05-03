@@ -121,50 +121,41 @@ In +eval_Kn_Kd()+, the free surface is interpolated using a sliding element of  
 ===== Lagrange - [small]#float matrix#
 `Lagrange` stores the coefficients of the Lagrange polynomials. For `M=4`, this is a stem:[5\times 5] matrix. For general `M` the matrix is stem:[(a_{i,j})] where
 
-[stem]
 ====
-\[
-    L_i(x) = \sum_{j=1}^{M+1} a_{i,j} x^{j-1} = \prod_{\begin{matrix}k=1\\k\ne i\end{matrix}}^{M+1} \frac{x - x_k}{x_i - x_k}
-\]
+image::https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/latex/bem_sim_lagrange.svg[]
 ====
+
 is the Lagrange polynomial for node stem:[i]. For `interpolation.Lagrange` and `interpolation_sliding.Lagrange`, the interval stem:[\[0,1\]] is used, with stem:[x_k = \frac{k}{M+1}]. For `interpolation_FS.Lagrange`, the interval stem:[\[0,M\]] is used, with stem:[x_k = k].
 
 [#interpolation_lagrangep]
 ===== Lagrange_prime - [small]#float matrix#
 `Lagrange_prime` stores the coefficients of the derivatives of the Lagrange polynomials. For `M=4`, this is a stem:[5\times 4] matrix. For general `M` the matrix is stem:[(a_{i,j})] where
 
-[stem]
 ====
-\[
-    L_i'(x) = \sum_{j=1}^{M} a_{i,j} x^{j-1}
-\]
+image::https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/latex/bem_sim_lagrangep.svg[]
 ====
+
 This means that if stem:[(b_{i,j})] is the matrix representing `Lagrange`, we have
 
-[stem]
+
 ====
-\[
-    a_{i,j} = jb_{i,j+1}
-\]
+image::https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/latex/bem_sim_lagrangep_mat.svg[]
 ====
 
 [#interpolation_lagrangepp]
 ===== Lagrange_primeprime - [small]#float matrix#
 `Lagrange_primeprime` stores the coefficients of the second derivatives of the Lagrange polynomials. For `M=4`, this is a stem:[5\times 3] matrix. For general `M` the matrix is stem:[(a_{i,j})] where
 
-[stem]
+
 ====
-\[
-    L_i''(x) = \sum_{j=1}^{M-1} a_{i,j} x^{j-1}
-\]
+image::https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/latex/bem_sim_lagrangepp.svg[]
 ====
+
 This means that if stem:[(b_{i,j})] is the matrix representing `Lagrange`, we have
 
-[stem]
+
 ====
-\[
-    a_{i,j} =  j(j+1)b_{i,j+2}
-\]
+image::https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/latex/bem_sim_lagrangepp_mat.svg[]
 ====
 
 [#stepping]
