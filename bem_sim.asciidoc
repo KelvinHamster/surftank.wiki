@@ -1,7 +1,7 @@
 bem_sim
 =======
 Kentaro Hanson
-:stem:
+
 
 This class contains the variables needed to run a BEM free-surface simulation.
 
@@ -76,7 +76,7 @@ For nodes on the free surface,
 
 On elements outside of the free surface, isoparametric elements of size `M` are used, stored in <<interpolation_M,`interpolation.M`>>. Because of this, `FS_start`, `FS_end`, and `N` must take values that allow non-free-surface elements to be represented by consecutive, non-overlapping nodes. Specifically, regions between double nodes must consist of `kM + 1` nodes for some positive integer `k`.
 
-image:element_seq.png[]
+image:res/element_seq.png[]
 
 [#boundary_N]
 ===== N - [small]#integer#
@@ -122,9 +122,8 @@ In +eval_Kn_Kd()+, the free surface is interpolated using a sliding element of  
 `Lagrange` stores the coefficients of the Lagrange polynomials. For `M=4`, this is a stem:[5\times 5] matrix. For general `M` the matrix is stem:[(a_{i,j})] where
 
 ====
-image::https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/latex/bem_sim_lagrange.svg[]
+image:latex/ec685938eb8751b5d80a1171b182974b.svg
 ====
-
 is the Lagrange polynomial for node stem:[i]. For `interpolation.Lagrange` and `interpolation_sliding.Lagrange`, the interval stem:[\[0,1\]] is used, with stem:[x_k = \frac{k}{M+1}]. For `interpolation_FS.Lagrange`, the interval stem:[\[0,M\]] is used, with stem:[x_k = k].
 
 [#interpolation_lagrangep]
@@ -132,30 +131,25 @@ is the Lagrange polynomial for node stem:[i]. For `interpolation.Lagrange` and `
 `Lagrange_prime` stores the coefficients of the derivatives of the Lagrange polynomials. For `M=4`, this is a stem:[5\times 4] matrix. For general `M` the matrix is stem:[(a_{i,j})] where
 
 ====
-image::https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/latex/bem_sim_lagrangep.svg[]
+image:latex/32d87a75142f9cbf97c1b559f9fc157d.svg
 ====
-
 This means that if stem:[(b_{i,j})] is the matrix representing `Lagrange`, we have
 
-
 ====
-image::https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/latex/bem_sim_lagrangep_mat.svg[]
+image:latex/28cab0605dfcef04c3d16ba0594f2105.svg
 ====
 
 [#interpolation_lagrangepp]
 ===== Lagrange_primeprime - [small]#float matrix#
 `Lagrange_primeprime` stores the coefficients of the second derivatives of the Lagrange polynomials. For `M=4`, this is a stem:[5\times 3] matrix. For general `M` the matrix is stem:[(a_{i,j})] where
 
-
 ====
-image::https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/latex/bem_sim_lagrangepp.svg[]
+image:latex/84ec0195312eb67c63c2e0fd231a2084.svg
 ====
-
 This means that if stem:[(b_{i,j})] is the matrix representing `Lagrange`, we have
 
-
 ====
-image::https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/latex/bem_sim_lagrangepp_mat.svg[]
+image:latex/2f3a9be50059c7971c7439150cdff8d2.svg
 ====
 
 [#stepping]
@@ -245,18 +239,16 @@ Otherwise, `x_full` and `z_full` are populated, representing the full boundary n
 [#history_net_flux]
 ===== net_flux - [small]#float array#
 `net_flux` represents the calculated integral
-[stem]
 ====
-\[\int_{\Gamma} \phi_n ~ d\Gamma\] 
+image:latex/49b5c0735472aa6871be403a312ab938.svg
 ====
 (see link:bem_method.html#accuracy_checks[BEM accuracy checks]) at a given time step.
 
 [#history_mean_water_level]
 ===== mean_water_level - [small]#float array#
 `mean_water_level` represents the calculated mean of stem:[\eta] as
-[stem]
 ====
-\[\int_{\Gamma_{FS}} z ~ dx\]
+image:latex/7940c569df05e2fe7b8ce7fcd5d1b44c.svg
 ====
 (see link:bem_method.html#accuracy_checks[BEM accuracy checks]) at a given time step.
 

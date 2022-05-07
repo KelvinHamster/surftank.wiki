@@ -1,7 +1,7 @@
 Functions
 =========
 Kentaro Hanson
-:stem:
+
 
 This page outlines the functions used by the simulator that are outside of the `bem_sim` class definition.
 
@@ -43,29 +43,24 @@ Calculates an integral around the boundary of the provided values. `value` is an
 `mode` should take one of the following values:
 
 - (0) - Integral is calculated stem:[d\Gamma], that is,
-[stem]
 ====
-\[\int_{\Gamma} v(\vec x) ~ d\Gamma = \int_{\Gamma} v(\Gamma(t)) ~ |\Gamma'(t)| ~ dt\]
+image:latex/3b5c2b41ee160edf31c918e3de1118fd.svg
 ====
 - (1) - Integral is calculated stem:[dx], that is,
-[stem]
 ====
-\[\int_{\Gamma} v(\vec x) ~ dx = \int_{\Gamma} v(\Gamma(t)) ~ \left(\Gamma'(t)\cdot \hat x\right) ~ dt\]
+image:latex/b6f48a2c8dc9cbcd4e744e595510a8a1.svg
 ====
 - (2) - Integral is calculated stem:[dz], that is,
-[stem]
 ====
-\[\int_{\Gamma} v(\vec x) ~ dz = \int_{\Gamma} v(\Gamma(t)) ~ \left(\Gamma'(t)\cdot \hat z\right) ~ dt\]
+image:latex/daec96d19f6e6727fa23c78ef455aad1.svg
 ====
 - (3) - Integral is calculated stem:[G(\vec x,\vec x_l)~d\Gamma] (see link:bem_method.html#bie_numerical[BEM method]), where stem:[\vec x_l = (x_l,z_l)]. That is,
-[stem]
 ====
-\[\int_{\Gamma} v(\vec x) ~ G(\vec x,\vec x_l) ~ d\Gamma = \int_{\Gamma} v(\Gamma(t)) ~ G(\Gamma(t),\vec x_l) ~ |\Gamma'(t)| ~ dt\]
+image:latex/6b5c2e80bab12ac36156fb13eec2dbfb.svg
 ====
 - (4) - Integral is calculated stem:[G_n(\vec x,\vec x_l)~d\Gamma] (see link:bem_method.html#bie_numerical[BEM method]), where stem:[\vec x_l = (x_l,z_l)]. That is,
-[stem]
 ====
-\[\int_{\Gamma} v(\vec x) ~ G_n(\vec x,\vec x_l) ~ d\Gamma = \int_{\Gamma} v(\Gamma(t)) ~ G_n(\Gamma(t),\vec x_l) ~ |\Gamma'(t)| ~ dt\]
+image:latex/5889379dd41c216b7bbf4b7a257c3e26.svg
 ====
 
 Because the integral is calculated on the full boundary, `value` can be set to 0 on non-free-surface nodes if the integral should only be evaluated on the free surface. This will produce a correct solution if the ends of the free surface are link:bem_method.html#doublenode[double-noded].

@@ -1,7 +1,7 @@
 sim_netcdf_manager
 ==================
 Kentaro Hanson
-:stem:
+
 
 This class handles interfacing with a netCDF file.
 
