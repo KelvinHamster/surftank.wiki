@@ -122,7 +122,7 @@ In +eval_Kn_Kd()+, the free surface is interpolated using a sliding element of  
 `Lagrange` stores the coefficients of the Lagrange polynomials. For `M=4`, this is a stem:[5\times 5] matrix. For general `M` the matrix is stem:[(a_{i,j})] where
 
 ====
-image:latex/ec685938eb8751b5d80a1171b182974b.svg
+image:latex/ec685938eb8751b5d80a1171b182974b.svg[]
 ====
 is the Lagrange polynomial for node stem:[i]. For `interpolation.Lagrange` and `interpolation_sliding.Lagrange`, the interval stem:[\[0,1\]] is used, with stem:[x_k = \frac{k}{M+1}]. For `interpolation_FS.Lagrange`, the interval stem:[\[0,M\]] is used, with stem:[x_k = k].
 
@@ -131,12 +131,12 @@ is the Lagrange polynomial for node stem:[i]. For `interpolation.Lagrange` and `
 `Lagrange_prime` stores the coefficients of the derivatives of the Lagrange polynomials. For `M=4`, this is a stem:[5\times 4] matrix. For general `M` the matrix is stem:[(a_{i,j})] where
 
 ====
-image:latex/32d87a75142f9cbf97c1b559f9fc157d.svg
+image:latex/32d87a75142f9cbf97c1b559f9fc157d.svg[]
 ====
 This means that if stem:[(b_{i,j})] is the matrix representing `Lagrange`, we have
 
 ====
-image:latex/28cab0605dfcef04c3d16ba0594f2105.svg
+image:latex/28cab0605dfcef04c3d16ba0594f2105.svg[]
 ====
 
 [#interpolation_lagrangepp]
@@ -144,12 +144,12 @@ image:latex/28cab0605dfcef04c3d16ba0594f2105.svg
 `Lagrange_primeprime` stores the coefficients of the second derivatives of the Lagrange polynomials. For `M=4`, this is a stem:[5\times 3] matrix. For general `M` the matrix is stem:[(a_{i,j})] where
 
 ====
-image:latex/84ec0195312eb67c63c2e0fd231a2084.svg
+image:latex/84ec0195312eb67c63c2e0fd231a2084.svg[]
 ====
 This means that if stem:[(b_{i,j})] is the matrix representing `Lagrange`, we have
 
 ====
-image:latex/2f3a9be50059c7971c7439150cdff8d2.svg
+image:latex/2f3a9be50059c7971c7439150cdff8d2.svg[]
 ====
 
 [#stepping]
@@ -240,7 +240,7 @@ Otherwise, `x_full` and `z_full` are populated, representing the full boundary n
 ===== net_flux - [small]#float array#
 `net_flux` represents the calculated integral
 ====
-image:latex/49b5c0735472aa6871be403a312ab938.svg
+image:latex/49b5c0735472aa6871be403a312ab938.svg[]
 ====
 (see link:bem_method.html#accuracy_checks[BEM accuracy checks]) at a given time step.
 
@@ -248,7 +248,7 @@ image:latex/49b5c0735472aa6871be403a312ab938.svg
 ===== mean_water_level - [small]#float array#
 `mean_water_level` represents the calculated mean of stem:[\eta] as
 ====
-image:latex/7940c569df05e2fe7b8ce7fcd5d1b44c.svg
+image:latex/7940c569df05e2fe7b8ce7fcd5d1b44c.svg[]
 ====
 (see link:bem_method.html#accuracy_checks[BEM accuracy checks]) at a given time step.
 
