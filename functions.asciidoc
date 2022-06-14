@@ -23,7 +23,7 @@ Calculates an integral around the boundary of the provided values. `value` is an
 |Simulator to calculate the integral of
 
 |value
-|length-link:bem_sim.asciidoc#boundary_N[`N`] float array
+|length-link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#boundary_N[`N`] float array
 |The value that should be integrated at each node.
 
 |mode
@@ -39,7 +39,7 @@ Calculates an integral around the boundary of the provided values. `value` is an
 |Z-location of the singularity.
 |===
 
-`value` is interpolated using the shape functions link:bem_method.asciidoc#uq_interpolation[specified in the BEM method].
+`value` is interpolated using the shape functions link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_method#uq_interpolation[specified in the BEM method].
 `mode` should take one of the following values:
 
 - (0) - Integral is calculated dΓ, that is,
@@ -63,7 +63,7 @@ image::latex/2f0cd52fda94d8e25edfdfee07a9c038.svg[]
 image::latex/b203381b0c3ad7694dca1cd30aeed078.svg[]
 ====
 
-Because the integral is calculated on the full boundary, `value` can be set to 0 on non-free-surface nodes if the integral should only be evaluated on the free surface. This will produce a correct solution if the ends of the free surface are link:bem_method.asciidoc#doublenode[double-noded].
+Because the integral is calculated on the full boundary, `value` can be set to 0 on non-free-surface nodes if the integral should only be evaluated on the free surface. This will produce a correct solution if the ends of the free surface are link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_method#doublenode[double-noded].
 
 [#calc_energy]
 == calc_energy.m
@@ -71,7 +71,7 @@ Because the integral is calculated on the full boundary, `value` can be set to 0
 ----
 [E,KE,PE] = calc_mean_water_level(obj)
 ----
-Calculates the specific kinetic, potential, and total energies of the simulation at the current time step. This is related to the link:bem_method.asciidoc#acc_energy[accuracy check].
+Calculates the specific kinetic, potential, and total energies of the simulation at the current time step. This is related to the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_method#acc_energy[accuracy check].
 
 [#calc_mean_water_level]
 == calc_mean_water_level.m
@@ -79,7 +79,7 @@ Calculates the specific kinetic, potential, and total energies of the simulation
 ----
 zbar = calc_mean_water_level(obj)
 ----
-Calculates the mean water level of the simulation at the current time step. This is related to the link:bem_method.asciidoc#acc_mean_water_level[accuracy check].
+Calculates the mean water level of the simulation at the current time step. This is related to the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_method#acc_mean_water_level[accuracy check].
 
 [#calc_total_flux]
 == calc_total_flux.m
@@ -87,7 +87,7 @@ Calculates the mean water level of the simulation at the current time step. This
 ----
 flux = calc_total_flux(obj)
 ----
-Calculates the flux through the boundary at the current time step. This is related to the link:bem_method.asciidoc#acc_total_flux[accuracy check].
+Calculates the flux through the boundary at the current time step. This is related to the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_method#acc_total_flux[accuracy check].
 
 [#calc_volume]
 == calc_volume.m
@@ -95,7 +95,7 @@ Calculates the flux through the boundary at the current time step. This is relat
 ----
 flux = calc_volume(obj)
 ----
-Calculates the volume of the area inside the boundary at the current time step. This is related to the link:bem_method.asciidoc#acc_volume_error[accuracy check].
+Calculates the volume of the area inside the boundary at the current time step. This is related to the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_method#acc_volume_error[accuracy check].
 
 [#eval_Kn_Kd]
 == eval_Kn_Kd.m
@@ -104,7 +104,7 @@ Calculates the volume of the area inside the boundary at the current time step. 
 obj = eval_Kn_Kd(obj);
 ----
 
-Modifies the link:bem_sim.asciidoc#characteristics_[+characteristics_+] property of the given simulator class, evaluating integrals of the boundary.
+Modifies the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#characteristics_[+characteristics_+] property of the given simulator class, evaluating integrals of the boundary.
 
 .eval_Kn_Kd arguments
 |===
@@ -122,7 +122,7 @@ More values are set, however, specifically:
 
 - `cosbeta` and `sinbeta`, which represent the slope of the boundary at that node, where β is the angle from the vector pointing in the positive x direction, moving counter clockwise.
 
-- `mat_A` and `mat_b`, which represent the link:bem_method.asciidoc#system_of_equations[algebraic system of equations] to evaluate unknown quantities on the boundary.
+- `mat_A` and `mat_b`, which represent the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_method#system_of_equations[algebraic system of equations] to evaluate unknown quantities on the boundary.
 
 - `u` and `q` are the quantities of ϕ and ϕₙ on the boundary, indexed by node. This represents the solution derived from the system
 Ax = b with values from `mat_A` and `mat_b`.
@@ -139,7 +139,7 @@ Ax = b with values from `mat_A` and `mat_b`.
 interp = get_interpolation_struct(M,x0,xm);
 ----
 
-Returns a structure as in bem_sim interpolation parameters given the order and bounds, which is in the form for the link:bem_sim.asciidoc#interpolation[bem_sim interpolation structs]. Specifically, the returned struct has
+Returns a structure as in bem_sim interpolation parameters given the order and bounds, which is in the form for the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#interpolation[bem_sim interpolation structs]. Specifically, the returned struct has
 
 - `M` - order of the interpolation (equal to the value of `M` passed in)
 
@@ -221,9 +221,9 @@ Additionally, keyword arguments can be passed through `varargin`, which are pass
 obj = step_sim(obj);
 ----
 
-Performs one time step on the given simulator class. This is called by the link:bem_sim.asciidoc#method_step[+bem_sim.step()+] method.
+Performs one time step on the given simulator class. This is called by the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#method_step[+bem_sim.step()+] method.
 
-Derivatives are calculated from the link:bem_method.asciidoc#timestepping[boundary condition], using an integration scheme specified link:bem_sim.asciidoc#stepping_timestep_method[in the +bem_sim+ object].
+Derivatives are calculated from the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_method#timestepping[boundary condition], using an integration scheme specified link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#stepping_timestep_method[in the +bem_sim+ object].
 
 .step_sim arguments
 |===

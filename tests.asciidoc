@@ -89,22 +89,22 @@ Optional arguments can also be appended to the argument list, which is handled u
 |workers
 |nonnegative integer
 |4
-|Number of workers in the thread pool to use. This is given to the value link:bem_sim.asciidoc#meta_sim_parallel_workers[`bem_sim.meta.sim_parallel_workers`]
+|Number of workers in the thread pool to use. This is given to the value link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#meta_sim_parallel_workers[`bem_sim.meta.sim_parallel_workers`]
 
 |plot_full
 |logical value
 |0
-|When set to true, the full boundary is plotted instead of just the free surface. This is done by calling link:bem_sim.asciidoc#method_plot_full[`bem_sim.plot_full()`] instead of link:bem_sim.asciidoc#method_plot_FS[`bem_sim.plot_FS()`]. (When 0, `plot_FS()` is called.)
+|When set to true, the full boundary is plotted instead of just the free surface. This is done by calling link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#method_plot_full[`bem_sim.plot_full()`] instead of link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#method_plot_FS[`bem_sim.plot_FS()`]. (When 0, `plot_FS()` is called.)
 
 |wall_resolution_factor
 |positive float
 |1
-|The number of wall nodes are increased (roughly) by this factor. The number of nodes are kept to be 1 mod link:bem_sim.asciidoc#interpolation[`M`].
+|The number of wall nodes are increased (roughly) by this factor. The number of nodes are kept to be 1 mod link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#interpolation[`M`].
 
 |sim_args
 |cell array
 |{} (empty array)
-|A list of arguments to pass into the link:bem_sim.asciidoc#method_constructor[`bem_sim` constructor] on initialization.
+|A list of arguments to pass into the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#method_constructor[`bem_sim` constructor] on initialization.
 |===
 
 [#bouncingsoliton]
@@ -176,17 +176,17 @@ Optional arguments can also be appended to the argument list, which is handled u
 |workers
 |nonnegative integer
 |4
-|Number of workers in the thread pool to use. This is given to the value link:bem_sim.asciidoc#meta_sim_parallel_workers[`bem_sim.meta.sim_parallel_workers`]
+|Number of workers in the thread pool to use. This is given to the value link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#meta_sim_parallel_workers[`bem_sim.meta.sim_parallel_workers`]
 
 |plot_full
 |logical value
 |0
-|When set to true, the full boundary is plotted instead of just the free surface. This is done by calling link:bem_sim.asciidoc#method_plot_full[`bem_sim.plot_full()`] instead of link:bem_sim.asciidoc#method_plot_FS[`bem_sim.plot_FS()`]. (When 0, `plot_FS()` is called.)
+|When set to true, the full boundary is plotted instead of just the free surface. This is done by calling link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#method_plot_full[`bem_sim.plot_full()`] instead of link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#method_plot_FS[`bem_sim.plot_FS()`]. (When 0, `plot_FS()` is called.)
 
 |wall_resolution_factor
 |positive float
 |1
-|The number of wall nodes are increased (roughly) by this factor. The number of nodes are kept to be 1 mod link:bem_sim.asciidoc#interpolation[`M`].
+|The number of wall nodes are increased (roughly) by this factor. The number of nodes are kept to be 1 mod link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#interpolation[`M`].
 
 |br_x
 |float
@@ -206,7 +206,7 @@ Optional arguments can also be appended to the argument list, which is handled u
 |sim_args
 |cell array
 |{} (empty array)
-|A list of arguments to pass into the link:bem_sim.asciidoc#method_constructor[`bem_sim` constructor] on initialization.
+|A list of arguments to pass into the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#method_constructor[`bem_sim` constructor] on initialization.
 |===
 
 To find some characteristics about a solitary wave on the free surface, a helper function is used:

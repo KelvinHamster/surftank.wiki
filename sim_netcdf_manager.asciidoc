@@ -7,7 +7,7 @@ This class handles interfacing with a netCDF file.
 
 == Usage
 
-When running a simulation, it may be necessary to store data at multiple time steps. This is a netCDF file manager that works directly with link:bem_sim.asciidoc[`bem_sim`] objects.
+When running a simulation, it may be necessary to store data at multiple time steps. This is a netCDF file manager that works directly with link:bem_sim.html[`bem_sim`] objects.
 
 Each manager has a specific file it works with, specified by `filename`. This is set in the <<constructor,constructor>> and should not be modified.
 
@@ -63,13 +63,13 @@ Each group is specific a certain phase. The phase has specific values, specified
 
 - `FS_end` - final index of the free surface
 
-- `interp_M` - the `M`-value of the link:bem_sim.asciidoc#interpolation[bem_sim.interpolation] struct.
+- `interp_M` - the `M`-value of the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#interpolation[bem_sim.interpolation] struct.
 
-- `interp_FS_M` - the `M`-value of the link:bem_sim.asciidoc#interpolation[bem_sim.interpolation_FS] struct.
+- `interp_FS_M` - the `M`-value of the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#interpolation[bem_sim.interpolation_FS] struct.
 
-- `interp_sliding_M` - the `M`-value of the link:bem_sim.asciidoc#interpolation[bem_sim.interpolation_sliding] struct.
+- `interp_sliding_M` - the `M`-value of the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#interpolation[bem_sim.interpolation_sliding] struct.
 
-- `timestep_method` - string of the time-stepping scheme, taking values in link:bem_sim.asciidoc#stepping_timestep_method[bem_sim.stepping.timestep_method].
+- `timestep_method` - string of the time-stepping scheme, taking values in link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_sim#stepping_timestep_method[bem_sim.stepping.timestep_method].
 
 Additionally, there are two dimensions:
 

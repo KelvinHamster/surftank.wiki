@@ -137,7 +137,7 @@ This validates the correctness of the Laplace solution, that is,
 ====
 image::latex/80fd36ab6482609cf8bcd708cd7623d2.svg[]
 ====
-should be zero. This is calculated in link:functions.asciidoc#calc_total_flux[`calc_total_flux()`].
+should be zero. This is calculated in link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/functions#calc_total_flux[`calc_total_flux()`].
 
 [#acc_condition_number]
 ===== Condition Number
@@ -159,7 +159,7 @@ The mean water level is another way to validate the volume, but using a value ca
 ====
 image::latex/01473c2c450c0869c23466058b73ce48.svg[]
 ====
-which may have a know theoretical value for a given simulation. This is calculated in link:functions.asciidoc#calc_mean_water_level[`calc_mean_water_level()`].
+which may have a know theoretical value for a given simulation. This is calculated in link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/functions#calc_mean_water_level[`calc_mean_water_level()`].
 
 [#acc_energy]
 ===== Energy error

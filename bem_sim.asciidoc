@@ -12,7 +12,7 @@ This class contains the variables needed to run a BEM free-surface simulation.
         ** <<boundary_N,+*N*+>> - The number of nodes in the boundary
         ** <<boundary_x,+*x*+>> - Array of length +N+ that represents the __x__ values of each node
         ** <<boundary_x,+*z*+>> - Array of length +N+ that represents the __z__ values of each node
-        ** <<boundary_doublenode,+*doublenode*+>> - Array of logical values (0 or 1) that represent whether or not the corresponding node is a link:bem_method.asciidoc[double node].
+        ** <<boundary_doublenode,+*doublenode*+>> - Array of logical values (0 or 1) that represent whether or not the corresponding node is a link:bem_method.html[double node].
         ** <<boundary_fsstartend,+*FS_start*+>> - Index of the first free surface node
         ** <<boundary_fsstartend,+*FS_end*+>> - Index of the last free surface node
         ** <<boundary_phiFS,+*phi_FS*+>> - Velocity potential ϕ on the free surface
@@ -88,7 +88,7 @@ image:res/element_seq.png[]
 
 [#boundary_doublenode]
 ===== doublenode - [small]#logic array#
-`doublenode` is an `N`-length array of logical values (0 or 1) that represent whether or not the corresponding node is a link:bem_method.asciidoc#doublenode[double node]. On indices `j` where `doublenode(j) = 1`, the `j`^th^ and `j+1`^th^ nodes must have the same position. That is, `x(j) = x(j+1)` and `z(j) = z(j+1)`.
+`doublenode` is an `N`-length array of logical values (0 or 1) that represent whether or not the corresponding node is a link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_method#doublenode[double node]. On indices `j` where `doublenode(j) = 1`, the `j`^th^ and `j+1`^th^ nodes must have the same position. That is, `x(j) = x(j+1)` and `z(j) = z(j+1)`.
 
 [#boundary_fsstartend]
 ===== FS_start, FS_end - [small]#integer#
@@ -101,14 +101,14 @@ image:res/element_seq.png[]
 [#interpolation]
 === bem_sim.interpolation
 
-`interpolation`, `interpolation_FS`, and `interpolation_sliding` are structures that store the order of the Lagrange interpolation and the polynomial coefficients for such an interpolation. These structures share the format with link:functions.asciidoc#get_interpolation_struct[`get_interpolation_struct()`], which is used to populate these fields.
+`interpolation`, `interpolation_FS`, and `interpolation_sliding` are structures that store the order of the Lagrange interpolation and the polynomial coefficients for such an interpolation. These structures share the format with link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/functions#get_interpolation_struct[`get_interpolation_struct()`], which is used to populate these fields.
 
 `interpolation` specifies the order of the isoparametric elements on the non-free-surface boundary, while `interpolation_FS` determines the shape function of the sliding element on the free surface in the boundary integral calculation.
-`interpolation_sliding` determines the sliding element used for surface derivative calculation, used in the time-stepping procedure, link:functions.asciidoc#step_sim[`step_sim()`].
+`interpolation_sliding` determines the sliding element used for surface derivative calculation, used in the time-stepping procedure, link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/functions#step_sim[`step_sim()`].
 
 It is preferred for `interpolation_FS.M` to be odd so that an even number of collocation points are used so that the middle is a segment that the sliding element is based on, and `interpolation_sliding.M` to be even so that there is a center node for the derivatives to be calculated at.
 
-The values stored here are used both in link:functions.asciidoc#eval_Kn_Kd[+eval_Kn_Kd()+] and link:functions.asciidoc#step_sim[+step_sim()+], when interpolating values on the boundary. On the free surface, `step_sim()` uses a sliding element of `interpolation.M+1` nodes to evaluate derivatives, while everywhere else is evaluated isoparametrically with an element of `interpolation.M+1` nodes. `step_sim()` uses `interpolation.M` instead of `interpolation_FS.M` because an odd number of collocation points is desirable. Specifically, `step_sim()` uses values at a node instead of a segment, so it is preferrable to operate on an element that has a node in the center.
+The values stored here are used both in link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/functions#eval_Kn_Kd[+eval_Kn_Kd()+] and link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/functions#step_sim[+step_sim()+], when interpolating values on the boundary. On the free surface, `step_sim()` uses a sliding element of `interpolation.M+1` nodes to evaluate derivatives, while everywhere else is evaluated isoparametrically with an element of `interpolation.M+1` nodes. `step_sim()` uses `interpolation.M` instead of `interpolation_FS.M` because an odd number of collocation points is desirable. Specifically, `step_sim()` uses values at a node instead of a segment, so it is preferrable to operate on an element that has a node in the center.
 
 In +eval_Kn_Kd()+, the free surface is interpolated using a sliding element of  order `interpolation_FS.M`. The integrals between two nodes `k` and `k+1` are calculated on the middle segment, except close to the ends of the free surface, where the element would extend past the free surface if centered on the `k`,`k+1` segment.
 
@@ -205,7 +205,7 @@ uⱼ₊₁ = uⱼ+hf(uⱼ) +
 [#history]
 === bem_sim.history
 
-`history` is a structure that stores information of prior time steps in the simulation. In the case of a static boundary, the information here is enough to recreate the simulation at a stored time step `time(i)` using `x_FS(i,:)`, `z_FS(i,:)`, and `phi_FS(i,:)`, but there is currently no support for doing this automatically, yet. Other fields hold data that may be relevant to measuring the link:bem_method.asciidoc#accuracy_checks[accuracy of the simulation]. This structure is updated using the <<method_update_history,`bem_sim.update_history()`>> method.
+`history` is a structure that stores information of prior time steps in the simulation. In the case of a static boundary, the information here is enough to recreate the simulation at a stored time step `time(i)` using `x_FS(i,:)`, `z_FS(i,:)`, and `phi_FS(i,:)`, but there is currently no support for doing this automatically, yet. Other fields hold data that may be relevant to measuring the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_method#accuracy_checks[accuracy of the simulation]. This structure is updated using the <<method_update_history,`bem_sim.update_history()`>> method.
 
 This struct was created prior to netcdf saving, which is now the prefered way of storing history.
 
@@ -215,12 +215,12 @@ This struct was created prior to netcdf saving, which is now the prefered way of
 
 [#history_energy]
 ===== energy, KE, PE - [small]#float array#
-`energy` represents the calculated energy (see link:bem_method.asciidoc#accuracy_checks[BEM accuracy checks]) at a given time step.
+`energy` represents the calculated energy (see link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_method#accuracy_checks[BEM accuracy checks]) at a given time step.
 This is the sum of `KE` and `PE`.
 
 [#history_volume]
 ===== volume - [small]#float array#
-`volume` represents the calculated volume (see link:bem_method.asciidoc#accuracy_checks[BEM accuracy checks]) at a given time step.
+`volume` represents the calculated volume (see link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_method#accuracy_checks[BEM accuracy checks]) at a given time step.
 
 [#history_x_FS]
 ===== (x_FS, z_FS) or (x_full, z_full) - [small]#cell array of float arrays#
@@ -242,7 +242,7 @@ Otherwise, `x_full` and `z_full` are populated, representing the full boundary n
 ====
 image::latex/80fd36ab6482609cf8bcd708cd7623d2.svg[]
 ====
-(see link:bem_method.asciidoc#accuracy_checks[BEM accuracy checks]) at a given time step.
+(see link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_method#accuracy_checks[BEM accuracy checks]) at a given time step.
 
 [#history_mean_water_level]
 ===== mean_water_level - [small]#float array#
@@ -250,12 +250,12 @@ image::latex/80fd36ab6482609cf8bcd708cd7623d2.svg[]
 ====
 image::latex/18fd2ffc5b4eec72a1047f9b7b5ec31f.svg[]
 ====
-(see link:bem_method.asciidoc#accuracy_checks[BEM accuracy checks]) at a given time step.
+(see link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_method#accuracy_checks[BEM accuracy checks]) at a given time step.
 
 [#history_condition_number]
 ===== condition_number - [small]#float array#
 `condition_number` represents the condition number of the matrix A
-(see link:bem_method.asciidoc#system_of_equations[BEM System of Equations]) at a given time step. This gives a general idea of how well conditioned the system is, which may not be as helpful in determining accuracy as the other metrics above.
+(see link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/bem_method#system_of_equations[BEM System of Equations]) at a given time step. This gives a general idea of how well conditioned the system is, which may not be as helpful in determining accuracy as the other metrics above.
 
 [#meta]
 === bem_sim.meta
@@ -277,7 +277,7 @@ is true, the method <<method_plot_FS,+bem_sim.plot_FS()+>> plots the nondimensio
 
 [#meta_sim_parallel_workers]
 ===== sim_parallel_workers - [small]#positive integer#
-`sim_parallel_workers` represents the number of worker threads in parallel for-loops used during intensive tasks, in particular, the integration in link:functions.asciidoc#eval_Kn_Kd[+eval_Kn_Kd()+].
+`sim_parallel_workers` represents the number of worker threads in parallel for-loops used during intensive tasks, in particular, the integration in link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/functions#eval_Kn_Kd[+eval_Kn_Kd()+].
 
 [#meta_g]
 ===== g - [small]#float#
@@ -489,12 +489,12 @@ the free surface.
 |Value |Description |Default `L`|Default `a0`
 
 |`'standing_wave'`
-|Start with an initial condition of the cosine standing wave. This is the same condition the link:tests.asciidoc#standingwave[standing wave test] uses.
+|Start with an initial condition of the cosine standing wave. This is the same condition the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/tests#standingwave[standing wave test] uses.
 | 10
 | 10⁻⁴
 
 |`'soliton_reflect'`
-|Start with a soliton initial condition. This is the same condition the link:tests.asciidoc#bouncingsoliton[bouncing solitary wave test] uses.
+|Start with a soliton initial condition. This is the same condition the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/tests#bouncingsoliton[bouncing solitary wave test] uses.
 | 100
 | 0.1
 
@@ -526,7 +526,7 @@ the maximum domain size before termination.
 
 this method updates <<characteristics_,+characteristics_+>> prior to addition and
 sets characteristics_.ctime to `'null'` so the next
-<<method_update_characteristics,characteristics update>> will automatically call link:functions.asciidoc#eval_Kn_Kd[+eval_Kn_Kd()+].
+<<method_update_characteristics,characteristics update>> will automatically call link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/functions#eval_Kn_Kd[+eval_Kn_Kd()+].
 
 .add_free_surface_nodes arguments
 |===
@@ -733,7 +733,7 @@ Restores a prior time in the simulation. Values are taken from <<history,+bem_si
 obj = obj.step();
 ----
 
-Steps the simulation forward by `dt`, delegating to the link:functions.asciidoc#step_sim[`step_sim()`] function. This function takes no arguments.
+Steps the simulation forward by `dt`, delegating to the link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/functions#step_sim[`step_sim()`] function. This function takes no arguments.
 
 [#method_update_characteristics]
 === bem_sim.update_characteristics()
@@ -742,7 +742,7 @@ Steps the simulation forward by `dt`, delegating to the link:functions.asciidoc#
 obj = obj.update_characteristics();
 ----
 
-Updates the <<characteristics_,`bem_sim.characteristics_`>> property for the current time step if it has not already been updated. `bem_sim.characteristics_.ctime` is compared to <<stepping_t,`bem_sim.stepping.t`>>. If they are equal, then nothing is done. If they are unequal, then a call to link:functions.asciidoc#eval_Kn_Kd[+eval_Kn_Kd()+] is made to update the `characteristics_` property. This function takes no arguments.
+Updates the <<characteristics_,`bem_sim.characteristics_`>> property for the current time step if it has not already been updated. `bem_sim.characteristics_.ctime` is compared to <<stepping_t,`bem_sim.stepping.t`>>. If they are equal, then nothing is done. If they are unequal, then a call to link:https://github.com/KelvinHamster/simple_domain_irrotational_model/wiki/functions#eval_Kn_Kd[+eval_Kn_Kd()+] is made to update the `characteristics_` property. This function takes no arguments.
 
 [#method_update_history]
 === bem_sim.update_history()
