@@ -1,0 +1,62 @@
+= Regridding Schemes
+Kentaro Hanson
+
+
+The free surface is specified by the locations of the boundary nodes, which move over time. Fluid motion can push nodes away from each other, decreasing resolution in some areas, or push nodes closer together, creating regions where the boundary integral equation has a near-singular integrand. In either case, numerical errors can grow and cause the simulation to be unstable. To remedy this, nodes can be added, removed, or distributed along the surface in between time steps.
+The methods in this model extend from what was suggested in Grilli and Subramanya (1996)^<<GS>>^.
+
+== Formulation
+
+The surface can be interpolated between the nodes using two splines: one in `x` and one in `z`.
+
+====
+image::latex/968028e53bff8ee892d6bed9f7dc7089.svg[]
+====
+
+where the surface is divided into `N` segments by `N+1` nodes, and xₖ is the location of node k.
+The length can be calculated using some quadrature on the integral:
+
+====
+image::latex/18083357de3e29cd258e6bd90ba9d748.svg[]
+====
+If the length is calculated on each segment, we can check if a node is too close or far away from its neighbors by comparing the lengths on each segment Lₖ₋₁ᵏ. In practice, however, we might want higher node concentration on areas where there is more motion in order to model the fluid at a higher resolution.
+One way of doing this is by treating the surface as a curve in three dimensions (`x`,`z`,`phi`) since `phi` is known at each node. This means
+
+====
+image::latex/45afc687595d1f6c1e7a796bf18f2a41.svg[]
+====
+
+is used instead of Euclidean distance in two dimensions, where α is a scaling parameter with units equivalent to one over velocity. This scheme is used in `shift_by_curve3d`. One issue that arises through this model, however, is that it does not capture velocity orthogonal to the surface. We can observe this by noticing
+
+====
+image::latex/ea144f5d865eef5f6f4afe0efea42368.svg[]
+image::latex/9052cf683254dfb74a6fbcc84397e6a2.svg[]
+====
+
+To deal with this, we can replace ϕₛ with |v|= |∇ ϕ| = √{ϕₛ² + ϕₙ²}, which is the fluid velocity along the surface. Here, we denote ϕₛ as the directional derivative along the surface and ϕₙ as the directional derivative orthogonal to the surface. The integrand can be interpolated by a spline in addition to the surface, so that we only need |v| at each node (which is calculated in the Boundary Element Method). This is the scheme used in `shift_by_curve2d_normu`, where a parameter `a` is taken, and
+
+====
+image::latex/5a0c428f35b8bba5776dbc7fa161b66f.svg[]
+image::latex/f54d35258b08f940af32760c5206cc94.svg[]
+====
+
+is used (uₘₐₓ is taken on the free surface).
+
+
+GS^<<GS>>^ proposes that regridding should be done if these lengths differ by more than 50%. In this model, a local factor Rₗ is used. When a local factor threshold type is used (`factor_local` or `factor_global_local`), regridding is done when one of the following is true for some `k`:
+
+====
+image::latex/40dcde083bea2c8260476f370586eb17.svg[]
+====
+
+This can be compared to GS when Rₗ = 2 is used, which was found to work well in the overturn case. In addition to a local threshold, a global threshold R_g is available with types `factor_global` and `factor_global_local`. Regridding is done if
+
+====
+image::latex/4089247a17e76c777839e56a8d89d79b.svg[]
+====
+for some `k`.
+
+[bibliography]
+== References
+
+* [[[GS,1]]] *Grilli, S., Subramanya R.* Numerical modeling of wave breaking induced by fixed or moving boundaries. Computational Mechanics 17, 1996, 374-391

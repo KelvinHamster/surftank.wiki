@@ -15,7 +15,7 @@ This class contains the variables needed to run a BEM free-surface simulation.
         ** <<boundary_doublenode,+*doublenode*+>> - Array of logical values (0 or 1) that represent whether or not the corresponding node is a link:bem_method.html[double node].
         ** <<boundary_fsstartend,+*FS_start*+>> - Index of the first free surface node
         ** <<boundary_fsstartend,+*FS_end*+>> - Index of the last free surface node
-        ** <<boundary_phiFS,+*phi_FS*+>> - Velocity potential stem:[\phi] on the free surface
+        ** <<boundary_phiFS,+*phi_FS*+>> - Velocity potential ϕ on the free surface
 
 * <<interpolation,+*interpolation, interpolation_FS, interpolation_sliding*+>>
     - Stores values for Lagrange interpolation. Currently only `M=1` is used on the full boundary and `M=4` is used on the sliding segment.
@@ -41,9 +41,9 @@ This class contains the variables needed to run a BEM free-surface simulation.
         ** <<history_volume,+*volume*+>> - Calculated volume for each index in +time+
         ** <<history_x_FS,+*x_FS*+,+*x_full*+>> - Calculated free surface or full boundary node `x` locations for each index in +time+
         ** <<history_x_FS,+*z_FS*+,+*z_full*+>> - Calculated free surface or full boundary node `z` locations for each index in +time+
-        ** <<history_phi_FS,+*phi_FS*+>> - Calculated free surface velocity potential stem:[\phi] for each index in +time+
-        ** <<history_net_flux,+*net_flux*+>> - Calculated integral of flux stem:[\int_{\Gamma} \phi_n  d\Gamma] for each index in +time+
-        ** <<history_mean_water_level,+*mean_water_level*+>> - Calculated mean of stem:[\eta] for each index in +time+
+        ** <<history_phi_FS,+*phi_FS*+>> - Calculated free surface velocity potential ϕ for each index in +time+
+        ** <<history_net_flux,+*net_flux*+>> - Calculated integral of flux ∫_{Γ} ϕₙ  dΓ for each index in +time+
+        ** <<history_mean_water_level,+*mean_water_level*+>> - Calculated mean of η for each index in +time+
         ** <<history_condition_number,+*condition_number*+>> - Calculated condition number of the algebraic system for each index in +time+
 * <<meta,+*meta*+>>
     - Stores metadata about the simulation. More values than the following may exist, but these ones exist for all simulations.
@@ -96,7 +96,7 @@ image:res/element_seq.png[]
 
 [#boundary_phiFS]
 ===== phi_FS - [small]#float array#
-`phi_FS` is an array of length `FS_end - FS_start + 1` that store the velocity potential stem:[\phi] along the free surface, where stem:[\phi] at node `FS_start <= j <= FS_end` is represented by `phi_FS(j - FS_start + 1)`.
+`phi_FS` is an array of length `FS_end - FS_start + 1` that store the velocity potential ϕ along the free surface, where ϕ at node `FS_start <= j <= FS_end` is represented by `phi_FS(j - FS_start + 1)`.
 
 [#interpolation]
 === bem_sim.interpolation
@@ -119,37 +119,37 @@ In +eval_Kn_Kd()+, the free surface is interpolated using a sliding element of  
 
 [#interpolation_lagrange]
 ===== Lagrange - [small]#float matrix#
-`Lagrange` stores the coefficients of the Lagrange polynomials. For `M=4`, this is a stem:[5\times 5] matrix. For general `M` the matrix is stem:[(a_{i,j})] where
+`Lagrange` stores the coefficients of the Lagrange polynomials. For `M=4`, this is a 5× 5 matrix. For general `M` the matrix is (aᵢ_,ⱼ) where
 
 ====
-image:latex/ec685938eb8751b5d80a1171b182974b.svg[]
+image::latex/09719358a84fad60d913eb9b3b34fc6f.svg[]
 ====
-is the Lagrange polynomial for node stem:[i]. For `interpolation.Lagrange` and `interpolation_sliding.Lagrange`, the interval stem:[\[0,1\]] is used, with stem:[x_k = \frac{k}{M+1}]. For `interpolation_FS.Lagrange`, the interval stem:[\[0,M\]] is used, with stem:[x_k = k].
+is the Lagrange polynomial for node i. For `interpolation.Lagrange` and `interpolation_sliding.Lagrange`, the interval [0,1] is used, with xₖ = k/(M+1). For `interpolation_FS.Lagrange`, the interval [0,M] is used, with xₖ = k.
 
 [#interpolation_lagrangep]
 ===== Lagrange_prime - [small]#float matrix#
-`Lagrange_prime` stores the coefficients of the derivatives of the Lagrange polynomials. For `M=4`, this is a stem:[5\times 4] matrix. For general `M` the matrix is stem:[(a_{i,j})] where
+`Lagrange_prime` stores the coefficients of the derivatives of the Lagrange polynomials. For `M=4`, this is a 5× 4 matrix. For general `M` the matrix is (aᵢ_,ⱼ) where
 
 ====
-image:latex/32d87a75142f9cbf97c1b559f9fc157d.svg[]
+image::latex/3e9e014deed8de6d3aee1f853458602e.svg[]
 ====
-This means that if stem:[(b_{i,j})] is the matrix representing `Lagrange`, we have
+This means that if (bᵢ_,ⱼ) is the matrix representing `Lagrange`, we have
 
 ====
-image:latex/28cab0605dfcef04c3d16ba0594f2105.svg[]
+image::latex/9ffee6882552d7b782d7834eff69e056.svg[]
 ====
 
 [#interpolation_lagrangepp]
 ===== Lagrange_primeprime - [small]#float matrix#
-`Lagrange_primeprime` stores the coefficients of the second derivatives of the Lagrange polynomials. For `M=4`, this is a stem:[5\times 3] matrix. For general `M` the matrix is stem:[(a_{i,j})] where
+`Lagrange_primeprime` stores the coefficients of the second derivatives of the Lagrange polynomials. For `M=4`, this is a 5× 3 matrix. For general `M` the matrix is (aᵢ_,ⱼ) where
 
 ====
-image:latex/84ec0195312eb67c63c2e0fd231a2084.svg[]
+image::latex/acdb75cc79d9410b49343ff6795b40ea.svg[]
 ====
-This means that if stem:[(b_{i,j})] is the matrix representing `Lagrange`, we have
+This means that if (bᵢ_,ⱼ) is the matrix representing `Lagrange`, we have
 
 ====
-image:latex/2f3a9be50059c7971c7439150cdff8d2.svg[]
+image::latex/160a1b589bc976c92737fdb29a5386c2.svg[]
 ====
 
 [#stepping]
@@ -172,7 +172,7 @@ Every step, the last recorded time in `history` is compared to `stepping.t`. If 
 
 [#stepping_courant_number]
 ===== courant_number - [small]#positive float#
-`courant_number` represents the Courant number stem:[u \frac{\Delta x}{\Delta t}], which is calculated in link:functions.html#step_sim[`step_sim()`]. Hence, this value is set to the Courant number at the previous time step. stem:[\Delta t] is taken to be the time step size `dt`, stem:[\Delta x] is taken to be the minimum distance between two adjacent nodes, and stem:[u] is taken to be the maximum velocity stem:[\|\nabla\phi\|] on the free surface. This choice was made to keep nodes from colliding with each other, and may not perform well to maintain overall stability, in certain standing wave scenarios, for example.
+`courant_number` represents the Courant number u (Δ x)/(Δ t)], which is calculated in link:functions.html#stepₛim[`stepₛim()`. Hence, this value is set to the Courant number at the previous time step. Δ t is taken to be the time step size `dt`, Δ x is taken to be the minimum distance between two adjacent nodes, and u is taken to be the maximum velocity ‖∇ϕ‖ on the free surface. This choice was made to keep nodes from colliding with each other, and may not perform well to maintain overall stability, in certain standing wave scenarios, for example.
 
 [#stepping_courant_lock]
 ===== courant_lock - [small]#logical#
@@ -187,18 +187,18 @@ Each time step, the step size taken is determined by keeping either `dt` constan
 |value | Description
 |\'taylor2'
 |Use a second order Taylor series method +
-stem:[u_{j+1} = u_j + hf(u_j) + \frac{h}{2}f'(u_j)]
+uⱼ₊₁ = uⱼ + hf(uⱼ) + h/2f'(uⱼ)
 |\'abm4'
 |Use a 4th order Adams-Bashforth method +
-stem:[u_{j+1} = u_j+h/24\left(55f(u_j)-59f(u_{j-1}) + 37f(u_{j-2}) - 9f(u_{j-3})\right)] +
+uⱼ₊₁ = uⱼ+h/24(55f(uⱼ)−59f(uⱼ₋₁) + 37f(uⱼ₋₂) − 9f(uⱼ₋₃)) +
 initiated by \'taylor2'.
 |\'abm2'
 |Use a 2nd order Adams-Bashforth method +
-stem:[u_{j+1} = u_j+h/2\left(3f(u_j)-f(u_{j-1})\right)] +
+uⱼ₊₁ = uⱼ+h/2(3f(uⱼ)−f(uⱼ₋₁)) +
 initiated by \'taylor2'.
 |\'euler'
 |Use Euler's method +
-stem:[u_{j+1} = u_j+hf(u_j)] +
+uⱼ₊₁ = uⱼ+hf(uⱼ) +
 |===
 
 
@@ -234,27 +234,27 @@ Otherwise, `x_full` and `z_full` are populated, representing the full boundary n
 
 [#history_beta_FS]
 ===== beta_FS - [small]#cell array of float arrays#
-`beta_FS` represents the free surface angles at a given time step. `beta_FS{i}` is, at time `time(i)`, calculated using the sliding element at each node, where the derivatives in stem:[x] and stem:[z] are taken and plugged into `atan2()`.
+`beta_FS` represents the free surface angles at a given time step. `beta_FS{i}` is, at time `time(i)`, calculated using the sliding element at each node, where the derivatives in x and z are taken and plugged into `atan2()`.
 
 [#history_net_flux]
 ===== net_flux - [small]#float array#
 `net_flux` represents the calculated integral
 ====
-image:latex/49b5c0735472aa6871be403a312ab938.svg[]
+image::latex/80fd36ab6482609cf8bcd708cd7623d2.svg[]
 ====
 (see link:bem_method.html#accuracy_checks[BEM accuracy checks]) at a given time step.
 
 [#history_mean_water_level]
 ===== mean_water_level - [small]#float array#
-`mean_water_level` represents the calculated mean of stem:[\eta] as
+`mean_water_level` represents the calculated mean of η as
 ====
-image:latex/7940c569df05e2fe7b8ce7fcd5d1b44c.svg[]
+image::latex/18fd2ffc5b4eec72a1047f9b7b5ec31f.svg[]
 ====
 (see link:bem_method.html#accuracy_checks[BEM accuracy checks]) at a given time step.
 
 [#history_condition_number]
 ===== condition_number - [small]#float array#
-`condition_number` represents the condition number of the matrix stem:[A]
+`condition_number` represents the condition number of the matrix A
 (see link:bem_method.html#system_of_equations[BEM System of Equations]) at a given time step. This gives a general idea of how well conditioned the system is, which may not be as helpful in determining accuracy as the other metrics above.
 
 [#meta]
@@ -268,12 +268,12 @@ to the simulation. `a0` is also stored in `bem_sim.meta` and may exist even if
 `has_a0` is false, in which case it does not have a meaningful value and should be ignored.
 
 `a0` takes the value of a single float and represents the amplitude or wave height of an initial condition. This value is used in graphing, and when `has_a0`
-is true, the method <<method_plot_FS,+bem_sim.plot_FS()+>> plots the nondimensional quantity stem:[\frac{\eta}{a_0}] on the y-axis.
+is true, the method <<method_plot_FS,+bem_sim.plot_FS()+>> plots the nondimensional quantity η/(a₀) on the y-axis.
 
 
 [#plot_ylim]
 ===== plot_ylim, plot_xlim - [small]#float array#
-`plot_ylim` and `plot_xlim` respectively represent the `ylim` and `xlim` parameters used for plotting. The default value for `plot_ylim` is stem:[\[-1.5,1.5\]]. The default value for `plot_xlim` is stem:[\[x_0 -\frac{x_1-x_0}{20},x_1 + \frac{x_1-x_0}{20} \]], where stem:[x_0] is the smallest x-value on the boundary upon initialization and stem:[x_1] is the largest. Note that `plot_ylim` is taken as is, even when the y-axis is nondimensionalized, so in the case that `has_a0` is true, the y-values in stem:[\[-1.5a_0, 1.5a_0\]] of the free surface are plotted because <<method_plot_FS,+bem_sim.plot_FS()+>> scales the y-axis by a factor of stem:[a_0].
+`plot_ylim` and `plot_xlim` respectively represent the `ylim` and `xlim` parameters used for plotting. The default value for `plot_ylim` is [−1.5,1.5]. The default value for `plot_xlim` is [x₀ −(x₁−x₀)/(20),x₁ + (x₁−x₀)/(20) ], where x₀ is the smallest x-value on the boundary upon initialization and x₁ is the largest. Note that `plot_ylim` is taken as is, even when the y-axis is nondimensionalized, so in the case that `has_a0` is true, the y-values in [−1.5a₀, 1.5a₀] of the free surface are plotted because <<method_plot_FS,+bem_sim.plot_FS()+>> scales the y-axis by a factor of a₀.
 
 [#meta_sim_parallel_workers]
 ===== sim_parallel_workers - [small]#positive integer#
@@ -281,7 +281,7 @@ is true, the method <<method_plot_FS,+bem_sim.plot_FS()+>> plots the nondimensio
 
 [#meta_g]
 ===== g - [small]#float#
-`g` is the gravitational constant for the simulation. By default this is stem:[9.81].
+`g` is the gravitational constant for the simulation. By default this is 9.81.
 
 [#meta_L]
 ===== L - [small]#float#
@@ -299,7 +299,7 @@ This value is used in <<method_rollback,+*rollback()*+>>, which assumes that the
 
 [#meta_history_store_angle_FS]
 ===== history_store_angle_FS - [small]#logical#
-`history_store_angle_FS` specifies whether or not to store the angle of the free surface in each history snapshot. When true, `history.beta` is populated with the calculated angle at each free surface node. The stored values are a result from calling `atan2()` on surface derivatives, so it is possible for this value to have distinct discontinuities jumping between stem:[\pi] and stem:[-\pi]. stem:[\beta] is calculated using the sliding element.
+`history_store_angle_FS` specifies whether or not to store the angle of the free surface in each history snapshot. When true, `history.beta` is populated with the calculated angle at each free surface node. The stored values are a result from calling `atan2()` on surface derivatives, so it is possible for this value to have distinct discontinuities jumping between π and −π. β is calculated using the sliding element.
 
 [#meta_integral_spline]
 ===== integral_spline - [small]#logical#
@@ -327,10 +327,10 @@ Values are stored that may represent intermediate steps, so nothing in this stru
 
 |`'shift_by_curve3d'`
 |Uses `curve_renode_3d()` to evenly
-distribute by curve length in stem:[(x,z,a\frac{\phi}{u_{max}})]
-coordinates, where stem:[a] is specified by
-regrid_param{1}, and stem:[u_{max}] is calculated as
-the maximum stem:[\sqrt{\phi_s^2 + \phi_n^2}] on the free
+distribute by curve length in (x,z,aϕ/(uₘₐₓ))
+coordinates, where a is specified by
+regrid_param{1}, and uₘₐₓ is calculated as
+the maximum √{ϕₛ² + ϕₙ²} on the free
 surface. The same number of nodes are used, and
 regrid_param{2} specifies the interpolation scheme,
 which is passed as the interp_scheme argument into
@@ -338,10 +338,10 @@ the `curve_3d` functions.
 
 |`'shift_by_curve2d_normu'`
 |uses `curve_renode_by_integral()`
-using the integrand stem:[\sqrt{1 + (a\frac{\|u\|}{u_{max}})^2}], which
+using the integrand √{1 + (a(‖u‖)/(uₘₐₓ})²), which
 is similar to `shift_by_curve3d`, except
-stem:[\|\nabla(\phi)\|^2] is used instead of stem:[\|\phi_s\|^2]. Like
-`shift_by_curve3d`, regrid_param{1} specifies stem:[a].
+‖∇(ϕ)‖² is used instead of ‖ϕₛ‖². Like
+`shift_by_curve3d`, regrid_param{1} specifies a.
 |===
 
 [#regridding_threshold_type]
@@ -470,7 +470,7 @@ the free surface.
 |x0
 |float
 |20
-|The value for an initial stem:[x] position. This is used in the `soliton_reflect` initial condition to specify the peak of the solitary wave.
+|The value for an initial x position. This is used in the `soliton_reflect` initial condition to specify the peak of the solitary wave.
 
 |plot_xlim
 |array of 2 floats or `'default'`
@@ -490,13 +490,13 @@ the free surface.
 
 |`'standing_wave'`
 |Start with an initial condition of the cosine standing wave. This is the same condition the link:tests.html#standingwave[standing wave test] uses.
-| stem:[10]
-| stem:[10^{-4}]
+| 10
+| 10⁻⁴
 
 |`'soliton_reflect'`
 |Start with a soliton initial condition. This is the same condition the link:tests.html#bouncingsoliton[bouncing solitary wave test] uses.
-| stem:[100]
-| stem:[0.1]
+| 100
+| 0.1
 
 |`'empty'`
 |Leaves the boundary empty to be set after construction.
@@ -515,12 +515,12 @@ For regridding, <<method_handle_regrid,handle_regrid()>> should be used instead.
 
 Adds new free surface nodes at the specified parameterization indices, interpolating as necessary.
 
-A node is placed at each value of `xi`. For each `xi(i)` written as stem:[\xi_i], set stem:[k+s = \xi_i] so that stem:[k] is an integer and stem:[0 <= s < 1]. The
-node is added in segment stem:[k] of the free surface (between nodes stem:[\text{FS_start}+k] and stem:[\text{FS_start}+k+1]) and offset by stem:[s], which uniformly distributes the node onto the segment by arc
-length (stem:[s = 0] corresponds to node stem:[\text{FS_start}+k] and stem:[s = 0.5] corresponds to the midpoint of segment stem:[k]). The arc length is calculated using standard Gauss-Legendre Quadrature.
+A node is placed at each value of `xi`. For each `xi(i)` written as ξᵢ, set k+s = ξᵢ so that k is an integer and 0 ≤ s < 1. The
+node is added in segment k of the free surface (between nodes FS_start+k and FS_start+k+1) and offset by s, which uniformly distributes the node onto the segment by arc
+length (s = 0 corresponds to node FS_start+k and s = 0.5 corresponds to the midpoint of segment k). The arc length is calculated using standard Gauss-Legendre Quadrature.
 
-`tol` can be specified as an optional argument (default stem:[10^{-3}])
-and is the allowed deviation stem:[s] from its actual value in node
+`tol` can be specified as an optional argument (default 10⁻³)
+and is the allowed deviation s from its actual value in node
 placement. The bisection method is used, so `tol` specifies
 the maximum domain size before termination.
 
@@ -537,7 +537,7 @@ sets characteristics_.ctime to `'null'` so the next
 
 |tol
 |float (optional)
-|Allowed tolerance for arc-length-based positioning. Default is stem:[10^{-3}]
+|Allowed tolerance for arc-length-based positioning. Default is 10⁻³
 |===
 
 
@@ -558,14 +558,14 @@ Clears the <<history,history>> struct.
 obj.gen_mat_b(bt, bv);
 ----
 
-Generates a column vector stem:[b] that can be used along side <<characteristics_,+bem_sim.characteristics_+>>`.mat_A` to solve for a system of the missing values.
+Generates a column vector b that can be used along side <<characteristics_,+bem_sim.characteristics_+>>`.mat_A` to solve for a system of the missing values.
 
 .gen_mat_b arguments
 |===
 |Argument |Type |Description
 |bt
 |length-<<boundary_N,`N`>> logical array
-|For each node, what time of boundary it is. When `bv` specifies a potential quantity stem:[u], `bt` should be set to 0. When `bv` specifies a normal derivative quantity stem:[q], `bt` should be set to 1.
+|For each node, what time of boundary it is. When `bv` specifies a potential quantity u, `bt` should be set to 0. When `bv` specifies a normal derivative quantity q, `bt` should be set to 1.
 
 |bv
 |length-<<boundary_N,`N`>> float array
@@ -610,7 +610,7 @@ Checks and preforms regridding according to the `regridding` struct of the objec
 phi = obj.interior_eval(x,z);
 ----
 
-Calculates the value of stem:[phi] on an interior point of the boundary, using the link:bem_method.html#bie_numerical[boundary integral equation]. `interior_eval()` returns the product stem:[\alpha phi], where stem:[\alpha = 1] on the interior.
+Calculates the value of phi] on an interior point of the boundary, using the link:bemₘethod.html#bieₙumerical[boundary integral equation. `interior_eval()` returns the product α phi, where α = 1 on the interior.
 
 
 .interior_eval arguments
@@ -618,11 +618,11 @@ Calculates the value of stem:[phi] on an interior point of the boundary, using t
 |Argument |Type |Description
 |x
 |float
-|x-coordinate of the point at which to evaluate stem:[phi]
+|x-coordinate of the point at which to evaluate phi
 
 |z
 |float
-|z-coordinate of the point at which to evaluate stem:[phi]
+|z-coordinate of the point at which to evaluate phi
 |===
 
 [#method_is_point_inside]
@@ -632,7 +632,7 @@ Calculates the value of stem:[phi] on an interior point of the boundary, using t
 inside = obj.is_point_inside(xp,zp);
 ----
 
-Returns whether or not the point stem:[(x_p,z_p)] lies inside the boundary. This uses the even-odd rule and approximates the surface as piecewise linear.
+Returns whether or not the point (xₚ,zₚ) lies inside the boundary. This uses the even-odd rule and approximates the surface as piecewise linear.
 
 
 .is_point_inside arguments
@@ -666,7 +666,7 @@ show the fraction of a period the simulation is currently at. If omega is not gi
 |angular velocity of the simulation
 |===
 
-If <<meta_a0,`obj.meta.has_a0`>> is true, then the y-axis is scaled by stem:[\frac{1}{a_0}].
+If <<meta_a0,`obj.meta.has_a0`>> is true, then the y-axis is scaled by 1/(a₀).
 
 [#method_plot_full]
 === bem_sim.plot_full()
@@ -751,5 +751,5 @@ Updates the <<characteristics_,`bem_sim.characteristics_`>> property for the cur
 obj = obj.update_history();
 ----
 
-Appends values of the current state to the <<history,`bem_sim.history`>> property when sufficient time has passed. This occurs if `history` is empty, or the time of the simulation, <<stepping_t,`bem_sim.stepping.t`>>, minus the last stored <<history_time,`history.time`>> element is greater than <<stepping_dt_store,`bem_sim.stepping.dt_store`>>, minus a padding term stem:[10^{-12}]. This function takes no arguments.
+Appends values of the current state to the <<history,`bem_sim.history`>> property when sufficient time has passed. This occurs if `history` is empty, or the time of the simulation, <<stepping_t,`bem_sim.stepping.t`>>, minus the last stored <<history_time,`history.time`>> element is greater than <<stepping_dt_store,`bem_sim.stepping.dt_store`>>, minus a padding term 10⁻¹². This function takes no arguments.
 

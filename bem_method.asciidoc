@@ -9,104 +9,101 @@ TODO
 === Time-Stepping the free surface
 Because the simulation is Lagrangian, we must use material derivatives
 ====
-image:latex/bb6879cc9f3c35e3ac5ce735e21219e5.svg[]
+image::latex/89c22b055513893d558dffcae872fc2b.svg[]
 ====
 for various quantities. These derivatives come from the boundary conditions on the free surface.
 ====
-image:latex/f9b36ab8951b5c5b02cc1dc18c434e84.svg[]
-
-image:latex/e03b243b753b06aa41151f7b11aec1fd.svg[]
+image::latex/c5cc64ea0c77f3b5dd46771e1bdfc6a4.svg[]
+image::latex/fa9d311d1d2688390109987439da069f.svg[]
 ====
-Thus, finding stem:[\nabla \phi] on the free surface allows us to time-step the simulation using some differential equation integration scheme. Because stem:[\phi] is known on the free surface, we know its derivative along the free surface. Thus, it suffices to find the derivative perpendicular to the free surface, which can be found using a Boundary Element Method approach.
+Thus, finding ∇ ϕ on the free surface allows us to time-step the simulation using some differential equation integration scheme. Because ϕ is known on the free surface, we know its derivative along the free surface. Thus, it suffices to find the derivative perpendicular to the free surface, which can be found using a Boundary Element Method approach.
 
 Alternatively higher order derivatives can be derived from the boundary conditions in order to use a higher order Taylor series method, derived in Otta, Svendsen, and Grilli (1992) ^<<OSG>>^. It should be noted that those derivations assume a negative-oriented boundary, so a few signs must be flipped for this implementation.
 
 [#bie_numerical]
 === Numerical formulation of the BIE
-For some scalar function stem:[u] and normal-directional derivative stem:[q = \frac{\partial u}{\partial n}], the boundary integral equation is
+For some scalar function u and normal-directional derivative q = (∂ u)/(∂ n), the boundary integral equation is
 
 ====
-image:latex/84d7f0d687b0bded49108340f975c68e.svg[]
+image::latex/42fb10aecff7fa53dea781b55c82950a.svg[]
 ====
-where stem:[\Gamma] is the boundary, stem:[G(\vec x, \vec x_l)] is the Green function with singularity stem:[\vec x_l], stem:[G_n(\vec x, \vec x_l) = \frac{\partial G}{\partial n}(\vec x, \vec x_l)], and stem:[\alpha] is a geometric quantity.
+where Γ is the boundary, G( x,  xₗ) is the Green function with singularity  xₗ, Gₙ( x,  xₗ) = (∂ G)/(∂ n)( x,  xₗ), and α is a geometric quantity.
 
 In two dimensions,
-stem:[G(\vec x, \vec x_l) = -\frac{1}{2\pi}\ln|\vec x-\vec x_l|], and
-stem:[G_n(\vec x, \vec x_l) = -\frac{1}{2\pi}\frac{(\vec x - \vec x_l)\cdot n}{|\vec x-\vec x_l|^2}].
+G( x,  xₗ) = −1/(2π)łn| x− xₗ|, and
+Gₙ( x,  xₗ) = −1/(2π)(( x −  xₗ)⋅ n)/(| x− xₗ|²).
 
 The numerical problem involves the following quantities:
 
-- stem:[\vec x_j], the location of each node stem:[1 \le j \le N] that discretizes the boundary.
-- stem:[u_j], the value of stem:[u] at each node stem:[1 \le j \le N].
-- stem:[q_j], the value of stem:[q] at each node stem:[1 \le j \le N].
+-  xⱼ, the location of each node 1 ≤ j ≤ N that discretizes the boundary.
+- uⱼ, the value of u at each node 1 ≤ j ≤ N.
+- qⱼ, the value of q at each node 1 ≤ j ≤ N.
 
 [#uq_interpolation]
-We separate stem:[\Gamma] into elements. On the free surface, we use spline interpolation to determine the geometry and the quantities stem:[u_j,q_j] are interpolated using linear shape functions. Outside of the free surface isoparametric elements are used. For the sake of notation, we write the interpolating functions on the entire boundary,
+We separate Γ into elements. On the free surface, we use spline interpolation to determine the geometry and the quantities uⱼ,qⱼ are interpolated using linear shape functions. Outside of the free surface isoparametric elements are used. For the sake of notation, we write the interpolating functions on the entire boundary,
 where the values at each part of the boundary is defined by such interpolation schemes:
 ====
-image:latex/3ad701b57250f8c428b8b720f9e2fe2b.svg[]
+image::latex/8a0755d806f34af82a088f1fd2b4ea25.svg[]
 ====
 
 This allows us to use linearity to write the BIE in the following form,
 ====
-image:latex/6dcb2026f1c946e12c1630ef052980e0.svg[]
+image::latex/a860ce0e27d92cf6017547b612d5a0fa.svg[]
 ====
-which is a linear equation of the stem:[u_j,q_j]. We do this for every node stem:[1 \le l \le N], so that we have stem:[N] equations, which form the backbone of the <<system_of_equations,system of equations>> to solve for any unknown boundary quantities.
+which is a linear equation of the uⱼ,qⱼ. We do this for every node 1 ≤ l ≤ N, so that we have N equations, which form the backbone of the <<system_of_equations,system of equations>> to solve for any unknown boundary quantities.
 
 The coefficients are evaluated below.
 
 [#value_Kd]
-==== stem:[K_{d_{l,j}}]
+==== K_{dₗ_,ⱼ}
 
-The value stem:[K_{d_{l,j}}] is the integral
+The value K_{dₗ_,ⱼ} is the integral
 
 ====
-image:latex/a9669f2166e97b7b49547955f9cdbb93.svg[]
+image::latex/0946f9377aafa49f4fc1cd97c4b96dcf.svg[]
 ====
 
-The shape functions are 0 for elements that do not contain node stem:[j], so the intergral involves at most two segments (when node stem:[j] is an endpoint between two elements).
+The shape functions are 0 for elements that do not contain node j, so the intergral involves at most two segments (when node j is an endpoint between two elements).
 
-If the singularity stem:[\vec x_l] is at a nonzero-shaped segment, then we use a technique to increase the accuracy of the quadrature, detailed in Otta, Svendsen, and Grilli (1992) ^<<OSG>>^. Otherwise, we can use standard Gauss-Legendre quadrature.
+If the singularity  xₗ is at a nonzero-shaped segment, then we use a technique to increase the accuracy of the quadrature, detailed in Otta, Svendsen, and Grilli (1992) ^<<OSG>>^. Otherwise, we can use standard Gauss-Legendre quadrature.
 
-Let stem:[r(t)] be the parameterization of a segment stem:[\gamma] with a singularity, with stem:[0 \le t \le 1]. If stem:[r(t_l) = x_l], then we can rewrite the integral as
+Let r(t) be the parameterization of a segment γ with a singularity, with 0 ≤ t ≤ 1. If r(tₗ) = xₗ, then we can rewrite the integral as
 ====
-image:latex/3e5c582fa7fe9b87a2e7e32d70a1da20.svg[]
-
-image:latex/af5144b61a610c146d2e29c0661fd23d.svg[]
+image::latex/20122e4ae1e2cb8392951ab4225d6484.svg[]
+image::latex/21ae135627ba85a3a7823aeb81383a90.svg[]
 ====
-where the first integral has no singularity because stem:[r] is differentiable and the second is solved using a special Gaussian quadrature in Anderson (1964)^<<specialquad>>^.
+where the first integral has no singularity because r is differentiable and the second is solved using a special Gaussian quadrature in Anderson (1964)^<<specialquad>>^.
 
 
 [#value_Kn]
-==== stem:[K_{n_{l,j}}]
+==== K_{nₗ_,ⱼ}
 
-The value stem:[K_{n_{l,j}}] is the integral
-
-====
-image:latex/1f1191a9361e87940c907d39e4654ccd.svg[]
-====
-
-Similar to the stem:[K_{d_{l,j}}], if the singularity stem:[\vec x_l] is at a nonzero-shaped segment, then we use a technique to increase the accuracy of the quadrature, detailed in Otta, Svendsen, and Grilli (1992) ^<<OSG>>^. Otherwise, we can use standard Gauss-Legendre quadrature.
-
-As before, let stem:[r(t) = (x(t),z(t))] be the parameterization of a segment stem:[\gamma] with a singularity, with stem:[0 \le t \le 1], and set stem:[r(t_l) = x_l].
-Noticing stem:[\nabla \tan^{-1}(y/x) = -\nabla \tan^{-1}(x/y) = \frac{(-y,x)}{x^2+y^2}] so that
-====
-image:latex/af8fe2fe879ca497804ce95028b514aa.svg[]
-
-image:latex/9ded90217502be99544ed8a8cedc1ddd.svg[]
-====
-
-Because stem:[d\Gamma = |r'(t)|dt], we notice stem:[G_n(\vec x,\vec x_l) ~ d\Gamma] evaluates to the same quantity (with a factor of stem:[-1/{2\pi}]), so the integral is equivalent to
+The value K_{nₗ_,ⱼ} is the integral
 
 ====
-image:latex/7507c8cace04fd62b19a90071240e48a.svg[]
+image::latex/11bc3e2419e17eb4304b987fff9ad800.svg[]
+====
+
+Similar to the K_{dₗ_,ⱼ}, if the singularity  xₗ is at a nonzero-shaped segment, then we use a technique to increase the accuracy of the quadrature, detailed in Otta, Svendsen, and Grilli (1992) ^<<OSG>>^. Otherwise, we can use standard Gauss-Legendre quadrature.
+
+As before, let r(t) = (x(t),z(t)) be the parameterization of a segment γ with a singularity, with 0 ≤ t ≤ 1, and set r(tₗ) = xₗ.
+Noticing ∇ \tan⁻¹(y/x) = −∇ \tan⁻¹(x/y) = ((−y,x))/(x²+y²) so that
+====
+image::latex/ab1a0a0ede7e7c56d09d1f0ffb3e56b9.svg[]
+image::latex/143428279b38baa9b62811dc21dd497b.svg[]
+====
+
+Because dΓ = |r'(t)|dt, we notice Gₙ( x, xₗ) ~ dΓ evaluates to the same quantity (with a factor of −1/{2π}), so the integral is equivalent to
+
+====
+image::latex/1d36f84df1b9b998887d3a51cc6181da.svg[]
 ====
 
 After integration by parts, the integral becomes
 ====
-image:latex/6d253e68ba2a97c3a5ee5e159578eca0.svg[]
+image::latex/e3e1cad99c30c92756fc9b9068ed8107.svg[]
 ====
-which has no singularities. For stem:[t \approx t_l], we can use L'Hospital's rule on the fraction in stem:[v].
+which has no singularities. For t ≈ tₗ, we can use L'Hospital's rule on the fraction in v.
 
 [#system_of_equations]
 === The Resultant System of Equations
@@ -114,20 +111,20 @@ which has no singularities. For stem:[t \approx t_l], we can use L'Hospital's ru
 From above, we developed the system and solved for the coefficients of
 
 ====
-image:latex/24289c6e900942e3fcc4fba9c0d27416.svg[]
+image::latex/9e8c7be343c12d6394396a94ad350f82.svg[]
 ====
 Moving the LHS to the RHS, we can combine the like term, which can be written as
 ====
-image:latex/edcf93e10cf73ec54e4cb1336eb3adbe.svg[]
+image::latex/d3c7990e0f51b3c4548af28b53e33503.svg[]
 ====
-where stem:[\delta_{j,l}] denotes the Kronecker delta. Those coefficients can be solved algebraically instead of geometrically by considering the function stem:[u = 1], which as a constant function, implies stem:[q = 0].
+where δⱼ_,ₗ denotes the Kronecker delta. Those coefficients can be solved algebraically instead of geometrically by considering the function u = 1, which as a constant function, implies q = 0.
 
-To solve the system, we must have stem:[N] values given, which in a traditional BEM, is determined by choosing stem:[u_j] or stem:[q_j] for each stem:[j]. In the free surface simulation, stem:[u_j = \phi(x_j)] is specified for free surface nodes, and stem:[q_j =\frac{\partial \phi}{\partial n} = 0] is specified on the boundary in order to simulate a basin or wave tank. If we are calculating higher order derivative terms for <<timestepping,time stepping>>, like in Grilli Skourup and Svendsen (1989) ^<<GSS>>^, we can additionally solve for the system with stem:[u_j = \frac{\partial\phi}{\partial t}(x_j)] for free surface nodes, and stem:[q_j = \frac{\partial^2 \phi}{\partial t \partial n} = 0] on the boundary.
+To solve the system, we must have N values given, which in a traditional BEM, is determined by choosing uⱼ or qⱼ for each j. In the free surface simulation, uⱼ = ϕ(xⱼ) is specified for free surface nodes, and qⱼ =(∂ ϕ)/(∂ n) = 0 is specified on the boundary in order to simulate a basin or wave tank. If we are calculating higher order derivative terms for <<timestepping,time stepping>>, like in Grilli Skourup and Svendsen (1989) ^<<GSS>>^, we can additionally solve for the system with uⱼ = (∂ϕ)/(∂ t)(xⱼ) for free surface nodes, and qⱼ = (∂² ϕ)/(∂ t ∂ n) = 0 on the boundary.
 
 [#doublenode]
 ==== Double nodes
 
-We must support sharp corners in the boundary, for example, when the free surface meets a wall. In doing so, the first derivative of the boundary parameterization is discontinuous, and stem:[\phi_n] may be multi-valued. To solve this, we have two elements at the same position, stem:[\vec x_j = \vec x_{j+1}] and an empty element between them. Because this element covers no distance, the integration step can safely ignore it, and the shape functions stem:[N_j, N_{j+1}] have discontinuities at stem:[\vec x_j]. Because stem:[\phi] is continuous, we can safely add a constraint that stem:[u_j = u_{j+1}], which can replace one of the equations of the linear system. Because stem:[q_j] and stem:[q_{j+1}] are not necessarily equal, the <<uq_interpolation,interpolating function stem:[q]>> is allowed to have a discontinuity at stem:[\vec x_j]. While the stem:[q(x)] formulation is multivalued at stem:[\vec x_j], the parameterization across the elements are not, due to the double node. Otta, Svendsen and Grilli (1992)^<<OSG>>^ go into more detail.
+We must support sharp corners in the boundary, for example, when the free surface meets a wall. In doing so, the first derivative of the boundary parameterization is discontinuous, and ϕₙ may be multi-valued. To solve this, we have two elements at the same position,  xⱼ =  xⱼ₊₁ and an empty element between them. Because this element covers no distance, the integration step can safely ignore it, and the shape functions Nⱼ, Nⱼ₊₁ have discontinuities at  xⱼ. Because ϕ is continuous, we can safely add a constraint that uⱼ = uⱼ₊₁, which can replace one of the equations of the linear system. Because qⱼ and qⱼ₊₁ are not necessarily equal, the <<uq_interpolation,interpolating function q>> is allowed to have a discontinuity at  xⱼ. While the q(x) formulation is multivalued at  xⱼ, the parameterization across the elements are not, due to the double node. Otta, Svendsen and Grilli (1992)^<<OSG>>^ go into more detail.
 
 [#accuracychecks]
 === Accuracy Checks
@@ -138,29 +135,29 @@ This section is based on Grilli Skourup and Svendsen (1989) ^<<GSS>>^, which pro
 ===== Continuity error
 This validates the correctness of the Laplace solution, that is,
 ====
-image:latex/49b5c0735472aa6871be403a312ab938.svg[]
+image::latex/80fd36ab6482609cf8bcd708cd7623d2.svg[]
 ====
 should be zero. This is calculated in link:functions.html#calc_total_flux[`calc_total_flux()`].
 
 [#acc_condition_number]
 ===== Condition Number
 This validates the <<system_of_equations,system of equations>>
-and is simply the condtion number of the matrix stem:[A].
+and is simply the condtion number of the matrix A.
 
 
 [#acc_volume_error]
 ===== Volume error
 This validates the model against conservation of mass, using volume.
 ====
-image:latex/f776e4597e793d69b2f780156d8ad39d.svg[]
+image::latex/0666bc6d3ff85ec10f0569d697508056.svg[]
 ====
-which is compared to the initial volume. The difference should be zero. stem:[V] is calculated in link:functions.html#calc_volume[`calc_volume()`].
+which is compared to the initial volume. The difference should be zero. V] is calculated in link:functions.html#calcᵥolume[`calcᵥolume()`.
 
 [#acc_mean_water_level]
 ===== Level error
 The mean water level is another way to validate the volume, but using a value calculated only on the free surface. This is 
 ====
-image:latex/a79190f46d2c4638ef32f40349210f79.svg[]
+image::latex/01473c2c450c0869c23466058b73ce48.svg[]
 ====
 which may have a know theoretical value for a given simulation. This is calculated in link:functions.html#calc_mean_water_level[`calc_mean_water_level()`].
 
@@ -168,18 +165,16 @@ which may have a know theoretical value for a given simulation. This is calculat
 ===== Energy error
 This validates the model against conservation of energy. Specific energy is calculated below, as
 ====
-image:latex/003163223ce409284f24725c27b1d462.svg[]
-
-image:latex/abc7e3cca9c5a621ae9278d30f887360.svg[]
-
-image:latex/5d188b99ff6faae7293fef911b68e135.svg[]
+image::latex/9ca128c0fe26f2fa7b32a73fd06962b6.svg[]
+image::latex/a7c40c47fece3c50438fb04a98794fab.svg[]
+image::latex/edc701ffe3627e233046d58fcb8ec1ce.svg[]
 ====
-which is compared to the initial energy. The difference should be zero. stem:[E,KE,PE] are all calculated in link:functions.html#calc_energy[`calc_energy()`].
+which is compared to the initial energy. The difference should be zero. E,KE,PE] are all calculated in link:functions.html#calcₑnergy[`calcₑnergy()`.
 
 [bibliography]
 == References
 
-* [[[specialquad,1]]] *Anderson, D.* Gaussian Quadrature Formulae for stem:[\int_0^1 -\ln(x)f(x) dx]. Mathematics of Computation 19 (1965), 477-481
+* [[[specialquad,1]]] *Anderson, D.* Gaussian Quadrature Formulae for ∫₀¹ −łn(x)f(x) dx. Mathematics of Computation 19 (1965), 477-481
 
 //https://doi.org/10.1090/S0025-5718-1965-0178569-1
 

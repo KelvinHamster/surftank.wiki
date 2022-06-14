@@ -42,25 +42,25 @@ Calculates an integral around the boundary of the provided values. `value` is an
 `value` is interpolated using the shape functions link:bem_method.html#uq_interpolation[specified in the BEM method].
 `mode` should take one of the following values:
 
-- (0) - Integral is calculated stem:[d\Gamma], that is,
+- (0) - Integral is calculated dΓ, that is,
 ====
-image:latex/3b5c2b41ee160edf31c918e3de1118fd.svg[]
+image::latex/b1e50c48d105f25f8feb6112a503a4ed.svg[]
 ====
-- (1) - Integral is calculated stem:[dx], that is,
+- (1) - Integral is calculated dx, that is,
 ====
-image:latex/b6f48a2c8dc9cbcd4e744e595510a8a1.svg[]
+image::latex/7db0468d36771ca4ac0a877a0de062da.svg[]
 ====
-- (2) - Integral is calculated stem:[dz], that is,
+- (2) - Integral is calculated dz, that is,
 ====
-image:latex/daec96d19f6e6727fa23c78ef455aad1.svg[]
+image::latex/b3a30e5ceed7b00f85e7e967d3b55972.svg[]
 ====
-- (3) - Integral is calculated stem:[G(\vec x,\vec x_l)~d\Gamma] (see link:bem_method.html#bie_numerical[BEM method]), where stem:[\vec x_l = (x_l,z_l)]. That is,
+- (3) - Integral is calculated G( x, xₗ)~dΓ] (see link:bemₘethod.html#bieₙumerical[BEM method), where  xₗ = (xₗ,zₗ). That is,
 ====
-image:latex/6b5c2e80bab12ac36156fb13eec2dbfb.svg[]
+image::latex/2f0cd52fda94d8e25edfdfee07a9c038.svg[]
 ====
-- (4) - Integral is calculated stem:[G_n(\vec x,\vec x_l)~d\Gamma] (see link:bem_method.html#bie_numerical[BEM method]), where stem:[\vec x_l = (x_l,z_l)]. That is,
+- (4) - Integral is calculated Gₙ( x, xₗ)~dΓ] (see link:bemₘethod.html#bieₙumerical[BEM method), where  xₗ = (xₗ,zₗ). That is,
 ====
-image:latex/5889379dd41c216b7bbf4b7a257c3e26.svg[]
+image::latex/b203381b0c3ad7694dca1cd30aeed078.svg[]
 ====
 
 Because the integral is calculated on the full boundary, `value` can be set to 0 on non-free-surface nodes if the integral should only be evaluated on the free surface. This will produce a correct solution if the ends of the free surface are link:bem_method.html#doublenode[double-noded].
@@ -116,20 +116,20 @@ Modifies the link:bem_sim.html#characteristics_[+characteristics_+] property of 
 
 In terms of integral solving, `eval_Kn_Kd` sets the `K_n`, `K_d`, and `COEFS_n` values in `characteristics_`.
 
-`K_n(l,j)` is the value stem:[K_{n_{l,j}}], defined link:bem_method.html#value_Kn[here]. `K_d(l,j)` is the value stem:[K_{d_{l,j}}], defined link:bem_method.html#value_Kd[here]. `COEFS_n` is the value stem:[K_{n_{l,j}} + \delta_{l,j}\alpha(\vec x_l)], which is explained in the link:bem_method.html#system_of_equations[algebraic system of equations].
+`K_n(l,j)` is the value K_{nₗ_,ⱼ}], defined link:bemₘethod.html#value_Kn[here. `K_d(l,j)` is the value K_{dₗ_,ⱼ}], defined link:bemₘethod.html#value_Kd[here. `COEFS_n` is the value K_{nₗ_,ⱼ} + δₗ_,ⱼα( xₗ)], which is explained in the link:bemₘethod.html#systemₒfₑquations[algebraic system of equations.
 
 More values are set, however, specifically:
 
-- `cosbeta` and `sinbeta`, which represent the slope of the boundary at that node, where stem:[\beta] is the angle from the vector pointing in the positive x direction, moving counter clockwise.
+- `cosbeta` and `sinbeta`, which represent the slope of the boundary at that node, where β is the angle from the vector pointing in the positive x direction, moving counter clockwise.
 
 - `mat_A` and `mat_b`, which represent the link:bem_method.html#system_of_equations[algebraic system of equations] to evaluate unknown quantities on the boundary.
 
-- `u` and `q` are the quantities of stem:[\phi] and stem:[\phi_n] on the boundary, indexed by node. This represents the solution derived from the system
-stem:[Ax = b] with values from `mat_A` and `mat_b`.
+- `u` and `q` are the quantities of ϕ and ϕₙ on the boundary, indexed by node. This represents the solution derived from the system
+Ax = b with values from `mat_A` and `mat_b`.
 
 - `umax` and `dxmin` are the values used in the courant number calculation.
 
-- various derivatives of stem:[\phi] along the surface
+- various derivatives of ϕ along the surface
 
 
 [#get_interpolation_struct]
