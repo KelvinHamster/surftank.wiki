@@ -10,11 +10,11 @@ This model was created for the purpose of modeling shoaling waves, however it is
 
 There are 3 simulations already set up in the `examples` directory.
 
-* link:examples.html#standingwave[*`gather_run_standingwave`*] starts with a cosine wave, which, in the small amplitude approximation, is a standing wave that is one period wide in a rectangular tank.
+* link:examples.asciidoc#standingwave[*`gather_run_standingwave`*] starts with a cosine wave, which, in the small amplitude approximation, is a standing wave that is one period wide in a rectangular tank.
 
-* link:examples.html#bouncingsoliton[*`gather_run_bouncingsoliton`*] takes a solitary wave (which is preserved on bounces in small enough amplitude) and places it into a rectangular tank.
+* link:examples.asciidoc#bouncingsoliton[*`gather_run_bouncingsoliton`*] takes a solitary wave (which is preserved on bounces in small enough amplitude) and places it into a rectangular tank.
 
-* link:examples.html#surftank[*`gather_run_surftank`*] places a solitary wave into a tank designed to create an overturn.
+* link:examples.asciidoc#surftank[*`gather_run_surftank`*] places a solitary wave into a tank designed to create an overturn.
 
 == Basic Algorithm
 

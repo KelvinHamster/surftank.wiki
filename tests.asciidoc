@@ -1,0 +1,250 @@
+= Simulations and Tests
+Kentaro Hanson
+
+
+[#standingwave]
+== Standing Wave
+
+The wave starts as a first mode standing wave on a pool of length L.
+
+====
+image::latex/bf7982d2872de79ccc490cc1c334d043.svg[]
+image::latex/c96b1a3f13cad74e8bcd0a14c690dd42.svg[]
+====
+
+Using ABM4, the following errors in energy and velocity are obtained:
+
+
+image:energy_error_abm4.png[]
+
+image:volume_error_abm4.png[]
+
+_Nx_ represents the number of free surface nodes. This run can be performed using `gather_run_standingwave()`:
+
+[#function_gather_run_standingwave]
+==== gather_run_standingwave()
+[source,matlab]
+----
+[run_time, sim] = gather_run_standingwave(Nx,dt,a0,T);
+----
+
+Initializes and performs a standing wave simulation.
+
+.gather_run_standingwave positional arguments
+|===
+|Argument |Type |Description
+|Nx
+|positive integer
+|Number of nodes along the free surface
+
+|dt
+|positive floating point number
+|The time step size of the simulation
+
+|a0
+|positive float
+|Amplitude of the initial condition cosine wave
+
+|T
+|positive float
+|number of periods to perform, where a period is defined as
+(2 π)/(√{gk \tanh(kh)}), where k = (2π)/L
+|===
+
+Optional arguments can also be appended to the argument list, which is handled using `inputParser`.
+
+.gather_run_standingwave optional arguments
+|===
+|Argument |Type |Default |Description
+|do_gui
+|logical value
+|0
+|Whether or not to draw to figure 1 every time step.
+
+|save_plot
+|logical value
+|0
+|Whether or not to save plots to the figure directory. Saving only occurs when `do_gui` is true.
+
+|data_filename
+|string or character array
+|'null'
+|Text file to save the simulation data to. When 'null', no saving is done.
+
+|rebalance_walls
+|logical value
+|0
+|After every time step, whether or not to shift the spacing of the walls so that the distances between adjacent wall nodes are equal.
+
+|br_x
+|float
+|'default'
+|x-coordinate of the bottom right double-node. If set, rebalance_walls is forced true. Otherwise, the value 'default' sets `br_x` so that the right wall is vertical.
+
+|br_z
+|float
+|'default'
+|z-coordinate of the bottom right double-node. If set, rebalance_walls is forced true. Otherwise, the value 'default' sets `br_z` so that the bottom boundary (bathymetry) is flat.
+
+|workers
+|nonnegative integer
+|4
+|Number of workers in the thread pool to use. This is given to the value link:bem_sim.asciidoc#meta_sim_parallel_workers[`bem_sim.meta.sim_parallel_workers`]
+
+|plot_full
+|logical value
+|0
+|When set to true, the full boundary is plotted instead of just the free surface. This is done by calling link:bem_sim.asciidoc#method_plot_full[`bem_sim.plot_full()`] instead of link:bem_sim.asciidoc#method_plot_FS[`bem_sim.plot_FS()`]. (When 0, `plot_FS()` is called.)
+
+|wall_resolution_factor
+|positive float
+|1
+|The number of wall nodes are increased (roughly) by this factor. The number of nodes are kept to be 1 mod link:bem_sim.asciidoc#interpolation[`M`].
+
+|sim_args
+|cell array
+|{} (empty array)
+|A list of arguments to pass into the link:bem_sim.asciidoc#method_constructor[`bem_sim` constructor] on initialization.
+|===
+
+[#bouncingsoliton]
+== Bouncing Solitary Wave
+
+The wave starts off using the soliton initial condition used in the Knowles and Yeh model^<<KY>>^, placed in the middle (x₀ = L/2).
+
+image:bouncingsoliton_energy_error.png[]
+
+image:bouncingsoliton_volume_error.png[]
+
+
+_Nx_ represents the number of free surface nodes. This run can be performed using `gather_run_bouncingsoliton()`:
+
+[#function_gather_run_bouncingsoliton]
+==== gather_run_bouncingsoliton()
+[source,matlab]
+----
+[run_time, sim] = gather_run_bouncingsoliton(Nx,dt,a0,T);
+----
+
+Initializes and performs a standing wave simulation.
+
+.gather_run_bouncingsoliton positional arguments
+|===
+|Argument |Type |Description
+|Nx
+|positive integer
+|Number of nodes along the free surface
+
+|dt
+|positive floating point number
+|The time step size of the simulation
+
+|a0
+|positive float
+|Amplitude of the initial condition cosine wave
+
+|T
+|positive float
+|length of time to perform. This uses the same units as in `dt`.
+|===
+
+Optional arguments can also be appended to the argument list, which is handled using `inputParser`.
+
+.gather_run_bouncingsoliton optional arguments
+|===
+|Argument |Type |Default |Description
+|do_gui
+|logical value
+|0
+|Whether or not to draw to figure 1 every time step.
+
+|save_plot
+|logical value
+|0
+|Whether or not to save plots to the figure directory. Saving only occurs when `do_gui` is true.
+
+|data_filename
+|string or character array
+|'null'
+|Text file to save the simulation data to. When 'null', no saving is done.
+
+|rebalance_walls
+|logical value
+|0
+|After every time step, whether or not to shift the spacing of the walls so that the distances between adjacent wall nodes are equal.
+
+|workers
+|nonnegative integer
+|4
+|Number of workers in the thread pool to use. This is given to the value link:bem_sim.asciidoc#meta_sim_parallel_workers[`bem_sim.meta.sim_parallel_workers`]
+
+|plot_full
+|logical value
+|0
+|When set to true, the full boundary is plotted instead of just the free surface. This is done by calling link:bem_sim.asciidoc#method_plot_full[`bem_sim.plot_full()`] instead of link:bem_sim.asciidoc#method_plot_FS[`bem_sim.plot_FS()`]. (When 0, `plot_FS()` is called.)
+
+|wall_resolution_factor
+|positive float
+|1
+|The number of wall nodes are increased (roughly) by this factor. The number of nodes are kept to be 1 mod link:bem_sim.asciidoc#interpolation[`M`].
+
+|br_x
+|float
+|'default'
+|x-coordinate of the bottom right double-node. If set, rebalance_walls is forced true. Otherwise, the value 'default' sets `br_x` so that the right wall is vertical.
+
+|br_z
+|float
+|'default'
+|z-coordinate of the bottom right double-node. If set, rebalance_walls is forced true. Otherwise, the value 'default' sets `br_z` so that the bottom boundary (bathymetry) is flat.
+
+|L
+|positive float
+|40
+|Length of the simulation in the x-direction. This is the distance between the left and right walls at z=0.
+
+|sim_args
+|cell array
+|{} (empty array)
+|A list of arguments to pass into the link:bem_sim.asciidoc#method_constructor[`bem_sim` constructor] on initialization.
+|===
+
+To find some characteristics about a solitary wave on the free surface, a helper function is used:
+
+[#function_solitonfit]
+==== solitonfit()
+[source,matlab]
+----
+[x0,a0,eta_err,phi_err] = solitonfit(x0,a0,x_FS,z_FS,phi_FS);
+----
+Locates a solitary wave on the free surface, and compares the error from a true solitary wave. This is done using numerical minimization, where a soliton is uniquely determined by the pair (x₀,a₀) with x₀ as the location of the peak of the soliton and a₀ as the height of the wave. The pair that minimizes the error (`x0`, `a0`) is returned along with the errors in the wave shape, `eta_err`, and the errors in the velocity potential, `phi_err`. Both are related to the 2-norm of the errors at each node. We technically should use an offset of ϕ because it is a potential function, however this is not completely necessary because ϕ does not change for nodes positioned far away from x₀, keeping the offset mostly constant through a simulation.
+
+.solitonfit positional arguments
+|===
+|Argument |Type |Description
+|x0
+|float
+|initial guess for x₀
+
+|a0
+|float
+|initial guess for a₀
+
+|x_FS
+|float array
+|x-values for the free surface nodes, can be obtained from `boundary.x(FS_start,FS_end)`
+
+|z_FS
+|float array
+|z-values for the free surface nodes, can be obtained from `boundary.z(FS_start,FS_end)`
+
+|phi_FS
+|float array
+|phi-values for the free surface nodes, can be obtained from `boundary.phi_FS`
+|===
+
+[bibliography]
+== References
+
+
+* [[[KY,2]]] *Knowles, J. and Yeh, H.* On shoaling of solitary waves. J. Fluid Mech., 2018, Vol. 848, 1073-1097
